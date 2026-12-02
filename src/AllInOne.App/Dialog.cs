@@ -61,7 +61,7 @@ public static class Dialog
                 Margin = new Thickness(0, 0, 12, 0), VerticalAlignment = VerticalAlignment.Center,
                 Child = new TextBlock
                 {
-                    Text = glyph, FontWeight = FontWeight.Black, FontSize = 16, Foreground = Brushes.White,
+                    Text = glyph, FontWeight = FontWeight.Black, FontSize = 16, Foreground = B("TextOnAccent"),
                     HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
                 },
             };

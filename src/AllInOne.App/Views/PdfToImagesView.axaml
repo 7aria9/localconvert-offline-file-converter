@@ -24,7 +24,7 @@
                         <Button DockPanel.Dock="Right" Content="Parcourir…" Click="BrowsePdf_Click" Margin="8,0,0,0" />
                         <TextBox x:Name="PdfPath" IsReadOnly="True" />
                     </DockPanel>
-                    <TextBlock x:Name="PageCount" Foreground="{StaticResource TextDim}" FontSize="12" Margin="2,0,0,16" />
+                    <TextBlock x:Name="PageCount" Foreground="{DynamicResource TextDim}" FontSize="12" Margin="2,0,0,16" />
 
                     <TextBlock Text="OPTIONS" Classes="section" />
                     <Grid>

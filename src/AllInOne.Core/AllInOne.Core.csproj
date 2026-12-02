@@ -23,6 +23,11 @@
   <ItemGroup>
     <!-- Traductions : le texte français sert de clé (voir Localization/L.cs). -->
     <EmbeddedResource Include="Localization\*.json" LogicalName="AllInOne.Core.Localization.%(Filename).json" />
+    <!-- Thèmes intégrés (toujours disponibles), aussi copiés dans le dossier « themes » à côté du programme,
+         où ils servent de modèles pour créer ses propres thèmes (voir Themes/ThemeCatalog.cs). -->
+    <EmbeddedResource Include="Themes\*.json" LogicalName="AllInOne.Core.Themes.%(Filename).json" />
+    <None Update="Themes\*.json" Link="themes/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

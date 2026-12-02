@@ -507,5 +507,11 @@
   "Aide sur cet écran": "Ayuda de esta pantalla",
   "Guide d'utilisation": "Guía de uso",
   "❔  Aide": "❔  Ayuda",
-  "Mode d'emploi de chaque outil et informations sur LocalConvert (F1)": "Modo de uso de cada herramienta e información sobre LocalConvert (F1)"
+  "Mode d'emploi de chaque outil et informations sur LocalConvert (F1)": "Modo de uso de cada herramienta e información sobre LocalConvert (F1)",
+  "Thème de l'application (clair, sombre ou personnalisé)": "Tema de la aplicación (claro, oscuro o personalizado)",
+  "Thème ignoré, fichier invalide : {0}": "Tema omitido, archivo no válido: {0}",
+  "Créer ton propre thème": "Crea tu propio tema",
+  "Créer ton propre thème…": "Crea tu propio tema…",
+  "Chaque fichier .json de ce dossier est un thème :\n{0}\n\nModifie l'exemple « mon-theme.json » ou copie-le sous un autre nom. Les couleurs que tu ne précises pas sont reprises du thème clair ou sombre (selon « base »). Rouvre la liste des thèmes pour voir tes changements.": "Cada archivo .json de esta carpeta es un tema:\n{0}\n\nEdita el ejemplo «mon-theme.json» o cópialo con otro nombre. Los colores que no indiques se toman del tema claro u oscuro (según «base»). Vuelve a abrir la lista de temas para ver tus cambios.",
+  "Comment changer l'apparence ? Choisis « Sombre » ou « Clair » dans la liste en haut à droite. Pour créer ton propre thème (un simple fichier JSON de couleurs), ouvre le menu Aide puis « Créer ton propre thème… ».": "¿Cómo cambio el aspecto? Elige «Oscuro» o «Claro» en la lista de arriba a la derecha. Para crear tu propio tema (un simple archivo JSON de colores), abre el menú Ayuda y elige «Crea tu propio tema…»."
 }

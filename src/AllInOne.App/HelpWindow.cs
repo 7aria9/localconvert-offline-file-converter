@@ -18,6 +18,13 @@ internal static class ThemeBrush
             : app.Styles.TryGetResource(key, null, out var s) && s is IBrush sb ? sb : Brushes.Gray;
     }
 
+    /// <summary>Lie une propriété à une couleur du thème : elle suit les changements de thème (comme DynamicResource).</summary>
+    public static T Themed<T>(this T control, AvaloniaProperty property, string key) where T : Control
+    {
+        control.Bind(property, control.GetResourceObservable(key));
+        return control;
+    }
+
     public static WindowIcon Icon() => new(AssetLoader.Open(new Uri("avares://LocalConvert/Assets/localconvert.ico")));
 }
 
@@ -54,13 +61,12 @@ internal sealed class HelpWindow : Window
         }
         var navBorder = new Border
         {
-            Width = 280, Background = ThemeBrush.Get("Surface"), BorderBrush = ThemeBrush.Get("Line"),
-            BorderThickness = new Thickness(0, 0, 1, 0), Padding = new Thickness(12, 18),
+            Width = 280, BorderThickness = new Thickness(0, 0, 1, 0), Padding = new Thickness(12, 18),
             Child = new ScrollViewer { Content = nav, VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto },
-        };
+        }.Themed(Border.BackgroundProperty, "Surface").Themed(Border.BorderBrushProperty, "Line");
         DockPanel.SetDock(navBorder, Dock.Left);
 
-        var stripe = new Border { Height = 4, Background = ThemeBrush.Get("AccentGradient") };
+        var stripe = new Border { Height = 4 }.Themed(Border.BackgroundProperty, "AccentGradient");
         DockPanel.SetDock(stripe, Dock.Top);
 
         _scroll = new ScrollViewer { Content = _content };
@@ -123,18 +129,18 @@ internal sealed class HelpWindow : Window
 
     private static Control NumberBadge(int number) => new Border
     {
-        Width = 26, Height = 26, CornerRadius = new CornerRadius(13), Background = ThemeBrush.Get("AccentGradient"),
+        Width = 26, Height = 26, CornerRadius = new CornerRadius(13),
         Margin = new Thickness(0, 0, 12, 0), VerticalAlignment = VerticalAlignment.Top,
         Child = new TextBlock
         {
-            Text = number.ToString(L.Culture), FontWeight = FontWeight.Bold, FontSize = 13, Foreground = Brushes.White,
+            Text = number.ToString(L.Culture), FontWeight = FontWeight.Bold, FontSize = 13,
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
-        },
-    };
+        }.Themed(TextBlock.ForegroundProperty, "TextOnAccent"),
+    }.Themed(Border.BackgroundProperty, "AccentGradient");
 
     private static Control Bullet() => new Border
     {
-        Width = 7, Height = 7, CornerRadius = new CornerRadius(4), Background = ThemeBrush.Get("Accent"),
+        Width = 7, Height = 7, CornerRadius = new CornerRadius(4),
         Margin = new Thickness(4, 7, 14, 0), VerticalAlignment = VerticalAlignment.Top,
-    };
+    }.Themed(Border.BackgroundProperty, "Accent");
 }

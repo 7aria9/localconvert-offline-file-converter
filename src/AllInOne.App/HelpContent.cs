@@ -161,6 +161,7 @@ internal static class HelpContent
                 L.T("Qu'est-ce que FFmpeg ? Un logiciel libre qui convertit les vidéos et les sons. Sous Windows, LocalConvert propose de le télécharger à la première conversion (environ 200 Mo, une seule fois). Sous macOS et Linux, installe-le avec brew ou apt."),
                 L.T("Une conversion échoue ? Le message d'erreur s'affiche et les détails sont enregistrés dans le dossier « logs » de LocalConvert, dans les données de ton compte (sous Windows : %LOCALAPPDATA%\\LocalConvert\\logs)."),
                 L.T("Peut-on automatiser les conversions ? Oui : le programme en ligne de commande localconvert-cli, livré avec l'application, fait les mêmes conversions (lance-le sans argument pour voir la liste des commandes)."),
+                L.T("Comment changer l'apparence ? Choisis « Sombre » ou « Clair » dans la liste en haut à droite. Pour créer ton propre thème (un simple fichier JSON de couleurs), ouvre le menu Aide puis « Créer ton propre thème… »."),
                 L.T("Où trouver la dernière version ? Sur la page GitHub du projet, rubrique « Releases » (lien dans « À propos »)."),
             ]),
     ];

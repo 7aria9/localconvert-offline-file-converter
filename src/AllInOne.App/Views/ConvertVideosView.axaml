@@ -23,11 +23,11 @@
                     <Button Content="🗑  Retirer" Click="Remove_Click" />
                     <Button Content="Vider" Classes="ghost" Click="Clear_Click" />
                 </WrapPanel>
-                <Border DockPanel.Dock="Bottom" Background="{StaticResource Surface2}" CornerRadius="8" Padding="12,8" Margin="0,10,0,0">
+                <Border DockPanel.Dock="Bottom" Background="{DynamicResource Surface2}" CornerRadius="8" Padding="12,8" Margin="0,10,0,0">
                     <DockPanel>
                         <Button x:Name="DownloadButton" DockPanel.Dock="Right" Content="⬇  Télécharger FFmpeg" Click="Download_Click"
                                 IsVisible="False" />
-                        <TextBlock x:Name="FfmpegStatus" Foreground="{StaticResource TextDim}" FontSize="12" TextWrapping="Wrap"
+                        <TextBlock x:Name="FfmpegStatus" Foreground="{DynamicResource TextDim}" FontSize="12" TextWrapping="Wrap"
                                    VerticalAlignment="Center" />
                     </DockPanel>
                 </Border>

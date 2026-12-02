@@ -507,5 +507,11 @@
   "Aide sur cet écran": "Help for this screen",
   "Guide d'utilisation": "User guide",
   "❔  Aide": "❔  Help",
-  "Mode d'emploi de chaque outil et informations sur LocalConvert (F1)": "How to use each tool, and information about LocalConvert (F1)"
+  "Mode d'emploi de chaque outil et informations sur LocalConvert (F1)": "How to use each tool, and information about LocalConvert (F1)",
+  "Thème de l'application (clair, sombre ou personnalisé)": "Application theme (light, dark or custom)",
+  "Thème ignoré, fichier invalide : {0}": "Theme skipped, invalid file: {0}",
+  "Créer ton propre thème": "Create your own theme",
+  "Créer ton propre thème…": "Create your own theme…",
+  "Chaque fichier .json de ce dossier est un thème :\n{0}\n\nModifie l'exemple « mon-theme.json » ou copie-le sous un autre nom. Les couleurs que tu ne précises pas sont reprises du thème clair ou sombre (selon « base »). Rouvre la liste des thèmes pour voir tes changements.": "Each .json file in this folder is a theme:\n{0}\n\nEdit the example “mon-theme.json” or copy it under another name. Colours you leave out are taken from the light or dark theme (depending on “base”). Open the theme list again to see your changes.",
+  "Comment changer l'apparence ? Choisis « Sombre » ou « Clair » dans la liste en haut à droite. Pour créer ton propre thème (un simple fichier JSON de couleurs), ouvre le menu Aide puis « Créer ton propre thème… ».": "How do I change the look? Pick “Dark” or “Light” in the list at the top right. To create your own theme (a simple JSON file of colours), open the Help menu and choose “Create your own theme…”."
 }

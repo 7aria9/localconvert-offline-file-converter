@@ -41,10 +41,10 @@
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Width="148">
-                                    <Border Width="140" Height="184" CornerRadius="6" Background="{StaticResource CoverPlaceholder}">
+                                    <Border Width="140" Height="184" CornerRadius="6" Background="{DynamicResource CoverPlaceholder}">
                                         <Grid>
                                             <TextBlock Text="…" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                       Foreground="{StaticResource TextDim}" />
+                                                       Foreground="{DynamicResource TextDim}" />
                                             <LayoutTransformControl Margin="4">
                                                 <LayoutTransformControl.LayoutTransform>
                                                     <RotateTransform Angle="{Binding Rotation}" />
@@ -54,7 +54,7 @@
                                         </Grid>
                                     </Border>
                                     <TextBlock Text="{Binding Number}" FontSize="15" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,8,0,0" />
-                                    <TextBlock Text="{Binding Origin}" Foreground="{StaticResource TextDim}" FontSize="11"
+                                    <TextBlock Text="{Binding Origin}" Foreground="{DynamicResource TextDim}" FontSize="11"
                                                HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding FilePath}" />
                                 </StackPanel>
                             </DataTemplate>
@@ -70,7 +70,7 @@
                         Padding="18,9" FontSize="14" />
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <TextBlock x:Name="Summary" Text="Aucune page." FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,28,0" />
-                    <TextBlock Text="Pages créées depuis des images :" Foreground="{StaticResource TextDim}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBlock Text="Pages créées depuis des images :" Foreground="{DynamicResource TextDim}" VerticalAlignment="Center" Margin="0,0,8,0" />
                     <ComboBox x:Name="ImagePageSize" SelectedIndex="0" Width="160">
                         <ComboBoxItem Content="A4" Tag="A4" />
                         <ComboBoxItem Content="A3" Tag="A3" />
