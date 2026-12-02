@@ -152,6 +152,9 @@ public partial class MainWindow : Window
         }
         SelectPage(0);
 
+        // Réordonner une longue liste (Monter, Descendre, Au début, À la fin) ne doit pas planter.
+        await Pages.Children.OfType<Views.ImagesToPdfView>().First().ExerciseReorderForSmokeTestAsync();
+
         // Aide (chaque rubrique) et « À propos »
         var help = ShowHelp(0);
         for (var t = 0; t < help.TopicCount; t++)
