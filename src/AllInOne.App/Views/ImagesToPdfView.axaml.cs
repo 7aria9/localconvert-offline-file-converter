@@ -1,6 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using AllInOne.Core;
@@ -38,6 +39,33 @@ public partial class ImagesToPdfView : UserControl
     private void Up_Click(object? sender, RoutedEventArgs e) => ListTools.MoveSelected(Files, _items, -1);
     private void Down_Click(object? sender, RoutedEventArgs e) => ListTools.MoveSelected(Files, _items, +1);
     private void Clear_Click(object? sender, RoutedEventArgs e) => _items.Clear();
+
+    /// <summary>
+    /// Test de démarrage : remplit la liste (plus d'éléments que l'écran n'en montre), puis monte, descend et envoie
+    /// au début ou à la fin des sélections variées, comme le ferait l'utilisateur. Toute erreur de mise en page
+    /// (ex. « Invalid Arrange rectangle ») fait échouer le test. La liste est vidée à la fin.
+    /// </summary>
+    internal async Task ExerciseReorderForSmokeTestAsync()
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "localconvert-smoke");
+        for (var i = 1; i <= 40; i++) _items.Add(new FileItem(Path.Combine(folder, $"image-{i:00}.png")));
+        await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+        var random = new Random(17);
+        for (var step = 0; step < 30; step++)
+        {
+            Files.SelectedItems!.Clear();
+            for (var n = random.Next(1, 4); n > 0; n--) Files.SelectedItems.Add(_items[random.Next(_items.Count)]);
+            switch (step % 4)
+            {
+                case 0: ListTools.MoveSelected(Files, _items, -1); break;
+                case 1: ListTools.MoveSelected(Files, _items, +1); break;
+                default: ListTools.MoveSelectedToEdge(Files, _items, toStart: step % 4 == 2); break;
+            }
+            await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+        }
+        _items.Clear();
+        await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+    }
 
     private void Sort_Click(object? sender, RoutedEventArgs e)
     {

@@ -9,6 +9,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 using AllInOne.Core.Localization;
 
@@ -208,7 +209,17 @@ public static class ListTools
     {
         list.SelectedItems?.Clear();
         foreach (var s in selected) list.SelectedItems?.Add(s);
-        if (selected.Count > 0) list.ScrollIntoView(selected[0]!);
+        if (selected.Count == 0) return;
+        // Pas de ScrollIntoView immédiat : juste après un déplacement dans la collection, le VirtualizingStackPanel
+        // d'Avalonia n'a pas encore remesuré ses éléments, et la passe de mise en page forcée par ScrollIntoView
+        // les place à des positions invalides (« Invalid Arrange rectangle », plantage de « Monter » / « Descendre »).
+        // On attend donc la mise en page normale, puis on fait défiler jusqu'au premier élément sélectionné.
+        var first = selected[0]!;
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (list.IsAttachedToVisualTree() && list.ItemsSource is IList source && source.Contains(first))
+                list.ScrollIntoView(first);
+        }, DispatcherPriority.Background);
     }
 
     /// <summary>
