@@ -1,0 +1,38 @@
+{
+  "id": "dark",
+  "name": { "fr": "Sombre", "en": "Dark", "de": "Dunkel", "es": "Oscuro" },
+  "base": "dark",
+  "colors": {
+    "Bg": "#0E0E13",
+    "Surface": "#17171F",
+    "Surface2": "#22222D",
+    "SurfaceHover": "#2A2A37",
+    "SurfacePressed": "#1B1B24",
+    "Line": "#2E2E3B",
+    "Text": "#F1F1F6",
+    "TextDim": "#9C9CB2",
+    "TextDisabled": "#5C5C70",
+    "TextOnAccent": "#FFFFFF",
+    "NavSelectedText": "#FFFFFF",
+    "Accent": "#FF3D7F",
+    "Accent2": "#8B5CF6",
+    "AccentDark": "#E0336F",
+    "AccentLight": "#FF5C93",
+    "Success": "#4ADE80",
+    "Danger": "#F87171",
+    "Warning": "#FBBF24",
+    "SelectedItem": "#241B33",
+    "SelectedItemHover": "#2C2140",
+    "InputBackground": "#22222D",
+    "InputBackgroundHover": "#2A2A37",
+    "InputBackgroundFocused": "#1B1B24",
+    "InputBorder": "#2E2E3B",
+    "DropDownBackground": "#1B1B24"
+  },
+  "gradients": {
+    "AccentGradient": { "direction": "diagonal", "stops": ["#FF3D7F", "#8B5CF6"] },
+    "HeaderGradient": { "direction": "horizontal", "stops": ["#3A1230", "#1E1440 55%", "#0E0E13"] },
+    "NavSelected": { "direction": "horizontal", "stops": ["#4A1838", "#2A1B4D"] },
+    "CoverPlaceholder": { "direction": "diagonal", "stops": ["#2B1B3D", "#151522"] }
+  }
+}

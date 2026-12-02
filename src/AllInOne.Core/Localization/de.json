@@ -507,5 +507,11 @@
   "Aide sur cet écran": "Hilfe zu diesem Bildschirm",
   "Guide d'utilisation": "Anleitung",
   "❔  Aide": "❔  Hilfe",
-  "Mode d'emploi de chaque outil et informations sur LocalConvert (F1)": "Anleitung für jedes Werkzeug und Informationen über LocalConvert (F1)"
+  "Mode d'emploi de chaque outil et informations sur LocalConvert (F1)": "Anleitung für jedes Werkzeug und Informationen über LocalConvert (F1)",
+  "Thème de l'application (clair, sombre ou personnalisé)": "Design der Anwendung (hell, dunkel oder eigenes)",
+  "Thème ignoré, fichier invalide : {0}": "Design übersprungen, ungültige Datei: {0}",
+  "Créer ton propre thème": "Eigenes Design erstellen",
+  "Créer ton propre thème…": "Eigenes Design erstellen…",
+  "Chaque fichier .json de ce dossier est un thème :\n{0}\n\nModifie l'exemple « mon-theme.json » ou copie-le sous un autre nom. Les couleurs que tu ne précises pas sont reprises du thème clair ou sombre (selon « base »). Rouvre la liste des thèmes pour voir tes changements.": "Jede .json-Datei in diesem Ordner ist ein Design:\n{0}\n\nBearbeite das Beispiel „mon-theme.json“ oder kopiere es unter einem anderen Namen. Nicht angegebene Farben werden vom hellen oder dunklen Design übernommen (je nach „base“). Öffne die Designliste erneut, um deine Änderungen zu sehen.",
+  "Comment changer l'apparence ? Choisis « Sombre » ou « Clair » dans la liste en haut à droite. Pour créer ton propre thème (un simple fichier JSON de couleurs), ouvre le menu Aide puis « Créer ton propre thème… ».": "Wie ändere ich das Aussehen? Wähle „Dunkel“ oder „Hell“ in der Liste oben rechts. Für ein eigenes Design (eine einfache JSON-Datei mit Farben) öffne das Hilfe-Menü und wähle „Eigenes Design erstellen…“."
 }

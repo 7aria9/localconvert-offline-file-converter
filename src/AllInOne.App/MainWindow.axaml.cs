@@ -9,6 +9,7 @@ using Avalonia.Platform.Storage;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using AllInOne.Core.Localization;
+using AllInOne.Core.Themes;
 
 namespace AllInOne.App;
 
@@ -23,6 +24,10 @@ public partial class MainWindow : Window
             LanguageBox.Items.Add(new ComboBoxItem { Content = name, Tag = code });
         LanguageBox.SelectedIndex = L.Languages.ToList().FindIndex(l => l.Code == L.Language);
         LanguageBox.SelectionChanged += Language_Changed;
+        FillThemeBox();
+        ThemeBox.SelectionChanged += Theme_Changed;
+        // Les fichiers de thème sont relus à chaque ouverture de la liste : une modification se voit tout de suite.
+        ThemeBox.DropDownOpened += (_, _) => { if (ThemeManager.Reload()) FillThemeBox(); };
         Translator.Apply(this);
         BuildHelpMenu();
         VersionText.Text = "v" + AppVersion;
@@ -58,6 +63,47 @@ public partial class MainWindow : Window
         Close();
     }
 
+    private bool _fillingThemes;
+
+    /// <summary>Remplit la liste des thèmes (nom dans la langue de l'application) et signale les fichiers ignorés.</summary>
+    private void FillThemeBox()
+    {
+        _fillingThemes = true;
+        ThemeBox.Items.Clear();
+        foreach (var theme in ThemeManager.Themes)
+            ThemeBox.Items.Add(new ComboBoxItem { Content = theme.Name(L.Language), Tag = theme.Id });
+        ThemeBox.SelectedIndex = ThemeManager.Themes.ToList().FindIndex(t => t.Id == ThemeManager.Current.Id);
+        _fillingThemes = false;
+        if (ThemeManager.Errors.Count > 0)
+            StatusText.Text = L.T("Thème ignoré, fichier invalide : {0}", ThemeManager.Errors[0]);
+    }
+
+    /// <summary>Change de thème : immédiat, sans reconstruire la fenêtre (les couleurs sont des DynamicResource).</summary>
+    private void Theme_Changed(object? sender, SelectionChangedEventArgs e)
+    {
+        if (_fillingThemes || ThemeBox.SelectedItem is not ComboBoxItem { Tag: string id }) return;
+        if (ThemeManager.Find(id) is not { } theme || theme.Id == ThemeManager.Current.Id) return;
+        ThemeManager.Apply(theme);
+        Settings.Theme = theme.Id;
+    }
+
+    /// <summary>Ouvre le dossier des thèmes personnels (créé avec un exemple la première fois).</summary>
+    private async Task OpenThemeFolderAsync()
+    {
+        try
+        {
+            var folder = ThemeCatalog.PrepareUserFolder();
+            if (ThemeManager.Reload()) FillThemeBox();
+            await Launcher.LaunchDirectoryInfoAsync(new DirectoryInfo(folder));
+            await Dialog.Show(this, L.T("Chaque fichier .json de ce dossier est un thème :\n{0}\n\nModifie l'exemple « mon-theme.json » ou copie-le sous un autre nom. Les couleurs que tu ne précises pas sont reprises du thème clair ou sombre (selon « base »). Rouvre la liste des thèmes pour voir tes changements.", folder),
+                L.T("Créer ton propre thème"), MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex)
+        {
+            await Dialog.Show(this, ex.Message, "LocalConvert", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+    }
+
     private HelpWindow? _help;
 
     /// <summary>Menu « Aide » de l'en-tête : aide de l'écran affiché (F1), guide complet et « À propos ».</summary>
@@ -69,6 +115,8 @@ public partial class MainWindow : Window
         guide.Click += (_, _) => ShowHelp(0);
         var faq = new MenuItem { Header = L.T("Questions fréquentes") };
         faq.Click += (_, _) => ShowHelp(int.MaxValue);
+        var themes = new MenuItem { Header = L.T("Créer ton propre thème…") };
+        themes.Click += async (_, _) => await OpenThemeFolderAsync();
         var about = new MenuItem { Header = L.T("À propos de LocalConvert") };
         about.Click += async (_, _) => await new AboutWindow().ShowDialog(this);
         var menu = new MenuFlyout { Placement = PlacementMode.BottomEdgeAlignedRight };
@@ -76,6 +124,7 @@ public partial class MainWindow : Window
         menu.Items.Add(guide);
         menu.Items.Add(faq);
         menu.Items.Add(new Separator());
+        menu.Items.Add(themes);
         menu.Items.Add(about);
         HelpButton.Flyout = menu;
         KeyBindings.Add(new KeyBinding
@@ -168,6 +217,17 @@ public partial class MainWindow : Window
         about.UpdateLayout();
         if (screenshotDirectory is not null) Capture(about, Path.Combine(screenshotDirectory, "a-propos.png"));
         about.Close();
+
+        // Chaque thème : appliqué à la fenêtre principale (et capturé), puis retour au thème de départ.
+        var initial = ThemeManager.Current;
+        foreach (var theme in ThemeManager.Themes)
+        {
+            ThemeManager.Apply(theme);
+            await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+            UpdateLayout();
+            if (screenshotDirectory is not null) Capture(this, Path.Combine(screenshotDirectory, $"theme-{theme.Id}.png"));
+        }
+        ThemeManager.Apply(initial);
     }
 
     private static void Capture(Window window, string file)
@@ -189,7 +249,7 @@ public partial class MainWindow : Window
     public async Task<bool> RunBusyAsync(string message, Func<IProgress<double>, CancellationToken, Task> work,
         string? successMessage, bool cancellable)
     {
-        Pages.IsEnabled = Nav.IsEnabled = LanguageBox.IsEnabled = false;
+        Pages.IsEnabled = Nav.IsEnabled = LanguageBox.IsEnabled = ThemeBox.IsEnabled = false;
         StatusText.Text = message;
         Progress.Value = 0;
         Progress.IsVisible = true;
@@ -221,7 +281,7 @@ public partial class MainWindow : Window
             _cancel = null;
             CancelButton.IsVisible = false;
             Progress.IsVisible = false;
-            Pages.IsEnabled = Nav.IsEnabled = LanguageBox.IsEnabled = true;
+            Pages.IsEnabled = Nav.IsEnabled = LanguageBox.IsEnabled = ThemeBox.IsEnabled = true;
         }
     }
 

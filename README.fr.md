@@ -27,6 +27,18 @@ L'application et la ligne de commande sont disponibles en **français, anglais, 
 choisie automatiquement (l'anglais si elle n'est pas proposée) ; on peut la changer en haut à droite de la fenêtre, et ce choix
 est retenu. En ligne de commande : option `--lang fr|en|de|es` ou variable d'environnement `LOCALCONVERT_LANG`.
 
+### Thèmes
+
+LocalConvert propose un thème **sombre** (par défaut) et un thème **clair**, à choisir dans la liste en haut à droite : le
+changement est immédiat et retenu. En ligne de commande, `--theme light` choisit un thème pour ce lancement seulement.
+
+Les thèmes sont des fichiers JSON : les thèmes intégrés sont dans `src/AllInOne.Core/Themes` (`dark.json`, `light.json`) et
+copiés dans le dossier `themes` à côté du programme. Pour créer le vôtre : **Aide → Créer ton propre thème…** ouvre le dossier
+des thèmes personnels (`%LOCALAPPDATA%\LocalConvert\themes` sous Windows) avec un exemple à modifier. Chaque fichier `.json`
+de ce dossier est un thème ; un fichier avec le même `id` qu'un thème intégré le remplace. Les couleurs absentes sont reprises
+du thème intégré de même `base` (`dark` ou `light`). Couleurs au format `#RRGGBB` ou `#AARRGGBB` ; un point de dégradé peut
+avoir une position (`"#E7E8FF 55%"`). Un fichier invalide est ignoré, avec la raison dans la barre d'état.
+
 ### Traductions
 
 Le texte français sert de clé : dans le code, `L.T("Ajouter des images")` (ou `L.T("{0} page(s)", n)` avec des valeurs) ;

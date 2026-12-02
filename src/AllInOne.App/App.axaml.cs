@@ -17,7 +17,14 @@ public partial class App : Application
     internal static bool SmokeTest { get; private set; }
     internal static string? ScreenshotDirectory { get; private set; }
 
-    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+    /// <summary>Thème demandé sur la ligne de commande (« --theme light ») pour ce lancement.</summary>
+    private static string? _requestedTheme;
+
+    public override void Initialize()
+    {
+        AvaloniaXamlLoader.Load(this);
+        ThemeManager.Initialize(_requestedTheme);
+    }
 
     internal static void InstallGlobalHandlers(string[] args)
     {
@@ -27,6 +34,8 @@ public partial class App : Application
         // Langue : « --lang en » pour cette fois, sinon celle choisie dans l'application, sinon celle du système.
         var lang = Array.FindIndex(args, a => a.Equals("--lang", StringComparison.OrdinalIgnoreCase));
         L.Initialize(lang >= 0 && lang + 1 < args.Length ? args[lang + 1] : null);
+        var theme = Array.FindIndex(args, a => a.Equals("--theme", StringComparison.OrdinalIgnoreCase));
+        if (theme >= 0 && theme + 1 < args.Length) _requestedTheme = args[theme + 1];
 
         AppDomain.CurrentDomain.UnhandledException += (_, e) =>
         {

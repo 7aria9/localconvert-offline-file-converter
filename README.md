@@ -79,6 +79,34 @@ LocalConvert starts in your system language, or in English if that language isn'
 top-right corner of the window, and the app remembers your choice. On the command line, use `--lang en|fr|de|es` or set the
 `LOCALCONVERT_LANG` environment variable.
 
+## Themes
+
+LocalConvert comes with a **dark** theme (the default) and a **light** theme. Pick one in the list at the top right of the
+window: the change is immediate and remembered. On the command line, `--theme light` uses a theme for that launch only.
+
+Themes are JSON files. The built-in ones are in `src/AllInOne.Core/Themes` (`dark.json`, `light.json`) and are also copied
+to the `themes` folder next to the program. To create your own, choose **Help → Create your own theme…**: it opens your
+personal themes folder (`%LOCALAPPDATA%\LocalConvert\themes` on Windows, `~/.local/share/LocalConvert/themes` on Linux,
+`~/Library/Application Support/LocalConvert/themes` on macOS) with an example to edit. Each `.json` file there is a theme;
+a file with the same `id` as a built-in theme replaces it. Colours you leave out are taken from the built-in theme with the
+same `base`:
+
+```json
+{
+  "id": "blue",
+  "name": { "en": "Blue", "fr": "Bleu" },
+  "base": "light",
+  "colors": { "Accent": "#0EA5E9", "Accent2": "#6366F1" },
+  "gradients": {
+    "AccentGradient": { "direction": "diagonal", "stops": ["#0EA5E9", "#6366F1"] },
+    "HeaderGradient": { "direction": "horizontal", "stops": ["#DDF2FD", "#E7E8FF 55%", "#F4F4F8"] }
+  }
+}
+```
+
+Colours are written `#RRGGBB` or `#AARRGGBB`; gradient stops can take a position (`"#E7E8FF 55%"`). Reopen the theme list
+to see changes to a file. An invalid file is skipped and the reason is shown in the status bar.
+
 ## Command line
 
 Each archive also includes `localconvert-cli`, a command-line version of the PDF, image, video and audio tools:

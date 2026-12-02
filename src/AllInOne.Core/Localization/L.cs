@@ -104,6 +104,18 @@ public static class Settings
         }
     }
 
+    /// <summary>Identifiant du thème choisi dans l'application (dark, light ou un thème personnel), ou null pour le thème par défaut.</summary>
+    public static string? Theme
+    {
+        get => Read().TryGetValue("theme", out var v) ? v : null;
+        set
+        {
+            var all = Read();
+            if (value is null) all.Remove("theme"); else all["theme"] = value;
+            Write(all);
+        }
+    }
+
     private static Dictionary<string, string> Read()
     {
         try
