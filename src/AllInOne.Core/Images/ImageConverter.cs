@@ -1,4 +1,5 @@
 using ImageMagick;
+using AllInOne.Core.Localization;
 
 namespace AllInOne.Core.Images;
 
@@ -16,6 +17,33 @@ public sealed record ImageConversionOptions
 
     /// <summary>Couleur de fond appliquée quand le format cible ne gère pas la transparence (JPEG, BMP).</summary>
     public string BackgroundColor { get; init; } = "#FFFFFF";
+
+    /// <summary>Tailles (en pixels, côté du carré) enregistrées dans un fichier ICO.</summary>
+    public IReadOnlyList<int> IcoSizes { get; init; } = IconSizes.Standard;
+}
+
+/// <summary>Tailles d'icône proposées pour le format ICO.</summary>
+public static class IconSizes
+{
+    /// <summary>Tailles classiques d'une icône Windows.</summary>
+    public static readonly IReadOnlyList<int> Standard = [16, 24, 32, 48, 64, 128, 256];
+
+    /// <summary>Taille maximale qu'un fichier ICO peut contenir.</summary>
+    public const int Max = 256;
+
+    /// <summary>Lit une liste comme « 16,32,48 » (tailles de 1 à 256 px), triée et sans doublon.</summary>
+    public static IReadOnlyList<int> Parse(string text)
+    {
+        var sizes = new SortedSet<int>();
+        foreach (var part in text.Split(new[] { ',', ';', ' ' }, StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (!int.TryParse(part, out var size) || size < 1 || size > Max)
+                throw new ArgumentException(L.T("Taille d'icône invalide : {0} (de 1 à 256 px).", part));
+            sizes.Add(size);
+        }
+        if (sizes.Count == 0) throw new ArgumentException(L.T("Choisis au moins une taille d'icône."));
+        return sizes.ToList();
+    }
 }
 
 /// <summary>Conversion d'images d'un format à un autre (Magick.NET, licence Apache 2.0).</summary>
@@ -60,6 +88,12 @@ public static class ImageConverter
     {
         image.AutoOrient();
 
+        if (format == ImageFormatKind.Ico)
+        {
+            SaveIcon(image, outputPath, options.IcoSizes);
+            return;
+        }
+
         if (options.MaxWidth is not null || options.MaxHeight is not null)
         {
             var w = (uint)(options.MaxWidth ?? int.MaxValue);
@@ -86,6 +120,61 @@ public static class ImageConverter
         image.Write(outputPath);
     }
 
+    /// <summary>
+    /// Écrit une icône contenant une image par taille demandée. Une image qui n'est pas carrée est réduite
+    /// sans déformation puis centrée sur un fond transparent. Comme dans les icônes de Windows, la taille 256
+    /// est rangée en PNG (compressé) et les petites tailles en BMP 32 bits, lisibles partout.
+    /// </summary>
+    private static void SaveIcon(MagickImage image, string outputPath, IReadOnlyList<int> sizes)
+    {
+        var chosen = sizes.Where(s => s is >= 1 and <= IconSizes.Max).Distinct().OrderByDescending(s => s).ToList();
+        if (chosen.Count == 0) throw new ArgumentException(L.T("Choisis au moins une taille d'icône."));
+
+        image.Alpha(AlphaAction.Set);
+        var entries = new List<(int Size, byte[] Data)>();
+        foreach (var size in chosen)
+        {
+            using var frame = (MagickImage)image.Clone();
+            var side = (uint)size;
+            frame.FilterType = FilterType.Lanczos;
+            frame.Resize(new MagickGeometry(side, side) { IgnoreAspectRatio = false });
+            frame.BackgroundColor = MagickColors.Transparent;
+            frame.Extent(side, side, Gravity.Center);
+            entries.Add((size, size >= IconSizes.Max ? frame.ToByteArray(MagickFormat.Png32) : BmpIconEntry(frame)));
+        }
+
+        var dir = Path.GetDirectoryName(Path.GetFullPath(outputPath));
+        if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+        using var stream = File.Create(outputPath);
+        using var writer = new BinaryWriter(stream);
+        writer.Write((ushort)0);              // réservé
+        writer.Write((ushort)1);              // type : icône
+        writer.Write((ushort)entries.Count);
+        var offset = 6 + 16 * entries.Count;
+        foreach (var (size, data) in entries)
+        {
+            writer.Write((byte)(size >= 256 ? 0 : size)); // 0 = 256
+            writer.Write((byte)(size >= 256 ? 0 : size));
+            writer.Write((byte)0);            // pas de palette
+            writer.Write((byte)0);
+            writer.Write((ushort)1);          // plans
+            writer.Write((ushort)32);         // bits par pixel
+            writer.Write(data.Length);
+            writer.Write(offset);
+            offset += data.Length;
+        }
+        foreach (var (_, data) in entries) writer.Write(data);
+    }
+
+    /// <summary>Données BMP d'une image d'icône (sans l'en-tête du fichier ICO), produites par ImageMagick.</summary>
+    private static byte[] BmpIconEntry(MagickImage frame)
+    {
+        var ico = frame.ToByteArray(MagickFormat.Ico);
+        var size = BitConverter.ToInt32(ico, 6 + 8);
+        var offset = BitConverter.ToInt32(ico, 6 + 12);
+        return ico.AsSpan(offset, size).ToArray();
+    }
+
     internal static MagickFormat ToMagick(ImageFormatKind format) => format switch
     {
         ImageFormatKind.Png => MagickFormat.Png,
@@ -95,6 +184,7 @@ public static class ImageConverter
         ImageFormatKind.Tiff => MagickFormat.Tiff,
         ImageFormatKind.Webp => MagickFormat.WebP,
         ImageFormatKind.Avif => MagickFormat.Avif,
+        ImageFormatKind.Ico => MagickFormat.Ico,
         _ => throw new ArgumentOutOfRangeException(nameof(format)),
     };
 }

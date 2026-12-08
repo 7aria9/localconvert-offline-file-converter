@@ -199,6 +199,15 @@ public partial class MainWindow : Window
                 bitmap.Save(Path.Combine(screenshotDirectory, (i < names.Length ? names[i] : $"page{i + 1}") + ".png"));
             }
         }
+
+        // Conversion d'images en ICO : le choix des tailles doit s'afficher.
+        var images = Pages.Children.OfType<Views.ConvertImagesView>().First();
+        SelectPage(Pages.Children.IndexOf(images));
+        images.SelectIconFormatForSmokeTest();
+        await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+        UpdateLayout();
+        if (screenshotDirectory is not null) Capture(this, Path.Combine(screenshotDirectory, "7-images-ico.png"));
+        images.SelectIconFormatForSmokeTest(false);
         SelectPage(0);
 
         // Réordonner une longue liste (Monter, Descendre, Au début, À la fin) ne doit pas planter.

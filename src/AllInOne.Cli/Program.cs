@@ -30,7 +30,8 @@ public static class Program
           pdf2img    <entrée.pdf> <dossier> [--format png|jpg|bmp|gif|tiff|webp] [--dpi 150] [--pages 1-3] [--quality 90]
           pdf2doc    <dossier> <fichier.pdf|image...> [--format docx|odt|txt] [--no-ocr]
                      texte et paragraphes ; les scans et les images sont lus par OCR
-          convert    <dossier> <image...> --format png|jpg|bmp|gif|tiff|webp|avif [--quality 90] [--max-width px] [--max-height px]
+          convert    <dossier> <image...> --format png|jpg|bmp|gif|tiff|webp|avif|ico [--quality 90] [--max-width px] [--max-height px]
+                     [--sizes 16,24,32,48,64,128,256]   tailles rangées dans chaque fichier .ico
           video      <dossier> <vidéo...> --format mp4|mkv|webm|avi|ogg|mov|gif [--quality haute|moyenne|faible]
                      [--max-height 720] [--no-audio] [--copy] [--start 1:30] [--end 2:45]   (nécessite FFmpeg dans le PATH)
           frames     <dossier> <vidéo...> [--format png|jpg] [--fps 1] [--start 0:10] [--end 0:20] [--quality 90]
@@ -220,6 +221,7 @@ public static class Program
                     Quality = Int(a.Get("quality") ?? "90"),
                     MaxWidth = a.Get("max-width") is { } w ? Int(w) : null,
                     MaxHeight = a.Get("max-height") is { } h ? Int(h) : null,
+                    IcoSizes = a.Get("sizes") is { } sizes ? IconSizes.Parse(sizes) : IconSizes.Standard,
                 };
                 var files = ImageConverter.ConvertMany(a.Positional.Skip(1), a.Positional[0], format, options);
                 Console.WriteLine(L.T("{0} image(s) convertie(s) dans {1}", files.Count, a.Positional[0]));
