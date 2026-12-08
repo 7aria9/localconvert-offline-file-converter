@@ -73,6 +73,20 @@ would add about 200 MB.
 If FFmpeg is already installed (next to the app or in the `PATH`), the app uses it. You can also give an exact path in
 the `LOCALCONVERT_FFMPEG` environment variable.
 
+## Windows right-click menu
+
+On Windows, open **Help → Conversions in the Windows right-click menu** to add a **LocalConvert** submenu to File
+Explorer (untick it to remove it). Right-click one or more files, choose LocalConvert, then the conversion: a small window
+shows the progress and the result is saved next to the original file, with the default settings.
+
+- Images: PNG, JPEG, WebP, one PDF from all the selected images, or their text in a Word document (OCR).
+- PDF: compress, merge the selected PDFs, split into one page per file, pages to PNG, or Word document.
+- Videos: MP4, animated GIF (480 lines at most) or the sound as MP3. Audio: MP3 or WAV.
+
+The menu is written to your own registry (`HKEY_CURRENT_USER`), so it needs no administrator rights and changes no file
+association. On Windows 11 it is under **Show more options** (or Shift + right-click). If you move the LocalConvert folder,
+open the app once and the menu follows it.
+
 ## Language
 
 LocalConvert starts in your system language, or in English if that language isn't available. You can change it in the

@@ -104,6 +104,21 @@ L'interface a un thème sombre (dégradé rose → violet, cartes arrondies) ave
    Chaque ligne affiche les caractéristiques du fichier (durée, résolution, codecs, images/s, débit, taille) puis, pendant la conversion, sa propre barre de progression et le temps restant estimé. Un fichier en échec n'arrête pas les suivants.
 9. **Convertir des sons** : MP3, WAV, AIFF, FLAC, OGG Vorbis, Opus ou M4A (AAC), avec qualité, fréquence d'échantillonnage et mono/stéréo. Les vidéos déposées ici donnent leur piste audio. Début et Fin permettent de couper un extrait. Comme pour les vidéos, chaque ligne montre durée, codec, débit, fréquence, canaux et taille, puis l'avancement et le temps restant.
 
+### Clic droit de Windows
+
+Sous Windows, ouvrez **Aide → Conversions dans le clic droit de Windows** pour ajouter un sous-menu **LocalConvert** à
+l'Explorateur (décochez pour le retirer). Faites un clic droit sur un ou plusieurs fichiers, choisissez LocalConvert puis la
+conversion : une petite fenêtre suit la progression et le résultat est enregistré à côté du fichier d'origine, avec les
+réglages par défaut.
+
+- Images : PNG, JPEG, WebP, un PDF avec toutes les images sélectionnées, ou leur texte dans un document Word (OCR).
+- PDF : compresser, fusionner les PDF sélectionnés, découper en une page par fichier, pages en PNG, ou document Word.
+- Vidéos : MP4, GIF animé (480 lignes au plus) ou le son en MP3. Sons : MP3 ou WAV.
+
+Le menu est écrit dans le registre de l'utilisateur (`HKEY_CURRENT_USER`) : pas besoin de droits administrateur, et aucune
+association de fichiers n'est modifiée. Sous Windows 11, il se trouve dans **Afficher plus d'options** (ou Maj + clic
+droit). Si vous déplacez le dossier de LocalConvert, ouvrez l'application une fois et le menu suit.
+
 ### FFmpeg (conversion vidéo et audio)
 
 Les conversions vidéo et audio utilisent [FFmpeg](https://ffmpeg.org/), lancé comme programme séparé. Il n'est **pas inclus** dans l'exe (il pèserait environ 200 Mo de plus) :

@@ -4,6 +4,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 using AllInOne.Core.Localization;
+using AllInOne.Core.Shell;
 
 namespace AllInOne.App;
 
@@ -16,6 +17,9 @@ public partial class App : Application
     /// </summary>
     internal static bool SmokeTest { get; private set; }
     internal static string? ScreenshotDirectory { get; private set; }
+
+    /// <summary>Conversion lancée depuis le clic droit de l'Explorateur (voir Program) : petite fenêtre à la place de la principale.</summary>
+    internal static (QuickAction Action, string[] Files, FileQueue Queue)? Quick { get; set; }
 
     /// <summary>Thème demandé sur la ligne de commande (« --theme light ») pour ce lancement.</summary>
     private static string? _requestedTheme;
@@ -58,8 +62,18 @@ public partial class App : Application
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
+            if (Quick is { } quick)
+            {
+                var quickWindow = new QuickActionWindow(quick.Action, quick.Files);
+                quick.Queue.Received += quickWindow.Add;
+                quickWindow.Closing += (_, _) => quick.Queue.StopAccepting();
+                desktop.MainWindow = quickWindow;
+                base.OnFrameworkInitializationCompleted();
+                return;
+            }
             var window = new MainWindow();
             desktop.MainWindow = window;
+            if (!SmokeTest) ExplorerIntegration.RefreshIfNeeded();
             if (SmokeTest) window.Opened += async (_, _) => await RunSmokeTestAsync(window, desktop);
         }
         base.OnFrameworkInitializationCompleted();
