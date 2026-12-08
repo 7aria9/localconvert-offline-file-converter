@@ -117,13 +117,15 @@ internal static class HelpContent
             L.T("Convertit un lot d'images d'un format à un autre, avec redimensionnement si besoin."),
             [
                 L.T("Ajoute tes images : PNG, JPEG, WebP, HEIC (photos d'iPhone), AVIF, TIFF, BMP, GIF, ICO…"),
-                L.T("Choisis le format de sortie (PNG, JPEG, WebP, BMP, GIF ou TIFF) et la qualité."),
+                L.T("Choisis le format de sortie (PNG, JPEG, WebP, BMP, GIF, TIFF ou ICO) et la qualité."),
                 L.T("Pour réduire les images, indique une largeur ou une hauteur maximale en pixels : les proportions sont conservées."),
                 L.T("Choisis la destination puis clique sur « Convertir »."),
             ],
             [
                 L.T("Laisse largeur et hauteur vides pour garder la taille d'origine."),
                 L.T("Pour envoyer des photos HEIC d'un iPhone à quelqu'un, convertis-les en JPEG."),
+                L.T("Pour créer une icône (.ico), choisis le format ICO et coche les tailles voulues : elles sont toutes rangées dans le même fichier. Pars d'une image d'au moins 256 px, de préférence un PNG à fond transparent."),
+                L.T("Une icône est carrée : par défaut, elle garde le plus grand carré au centre de l'image. Pour choisir la zone, sélectionne l'image puis clique sur « Cadrer l'icône » (ou double-clique dessus) : déplace le carré, change sa taille, ou garde l'image entière sur fond transparent."),
             ]),
 
         new("🎬", L.T("Vidéos et GIF"),

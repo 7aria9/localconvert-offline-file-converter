@@ -5,7 +5,7 @@ namespace AllInOne.App.Views;
 
 internal static class FormatChoices
 {
-    public static void Fill(ComboBox combo, ImageFormatKind selected)
+    public static void Fill(ComboBox combo, ImageFormatKind selected, bool includeIcon = false)
     {
         combo.Items.Clear();
         foreach (var (format, label) in new[]
@@ -17,8 +17,10 @@ internal static class FormatChoices
                      (ImageFormatKind.Bmp, "BMP"),
                      (ImageFormatKind.Gif, "GIF"),
                      (ImageFormatKind.Tiff, "TIFF"),
+                     (ImageFormatKind.Ico, "ICO"),
                  })
         {
+            if (format == ImageFormatKind.Ico && !includeIcon) continue;
             combo.Items.Add(new ComboBoxItem { Content = label, Tag = format });
         }
         combo.SelectedIndex = combo.Items.Cast<ComboBoxItem>().ToList().FindIndex(i => (ImageFormatKind)i.Tag! == selected);

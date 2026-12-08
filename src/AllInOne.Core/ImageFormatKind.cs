@@ -12,6 +12,8 @@ public enum ImageFormatKind
     Webp,
     /// <summary>AVIF : très compact, lu par les navigateurs et systèmes récents.</summary>
     Avif,
+    /// <summary>ICO : icône Windows, qui peut contenir plusieurs tailles (16 à 256 px).</summary>
+    Ico,
 }
 
 public static class ImageFormats
@@ -34,6 +36,7 @@ public static class ImageFormats
         ImageFormatKind.Tiff => ".tif",
         ImageFormatKind.Webp => ".webp",
         ImageFormatKind.Avif => ".avif",
+        ImageFormatKind.Ico => ".ico",
         _ => throw new ArgumentOutOfRangeException(nameof(format)),
     };
 
@@ -53,6 +56,7 @@ public static class ImageFormats
             "tif" or "tiff" => ImageFormatKind.Tiff,
             "webp" => ImageFormatKind.Webp,
             "avif" => ImageFormatKind.Avif,
+            "ico" => ImageFormatKind.Ico,
             _ => throw new ArgumentException(L.T("Format d'image inconnu : {0}", value)),
         };
     }

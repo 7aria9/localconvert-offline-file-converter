@@ -14,12 +14,14 @@
 
         <TextBlock Grid.ColumnSpan="2" Text="Convertir des images" Classes="pageTitle" />
         <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Classes="hint"
-                   Text="Convertis un lot d'images vers PNG, JPEG, WebP, BMP, GIF ou TIFF, avec redimensionnement si besoin. Les originaux ne sont jamais modifiés." />
+                   Text="Convertis un lot d'images vers PNG, JPEG, WebP, BMP, GIF, TIFF ou ICO (icônes), avec redimensionnement si besoin. Les originaux ne sont jamais modifiés." />
 
         <Border Grid.Row="2" Classes="card" Margin="0,0,16,0">
             <DockPanel>
                 <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,10">
                     <Button Content="＋  Ajouter des images" Classes="primary" Click="Add_Click" />
+                    <Button x:Name="CropButton" Content="✂  Cadrer l'icône" Click="Crop_Click" IsVisible="False"
+                            ToolTip.Tip="Choisis la zone carrée gardée pour l'icône (double-clic sur une image aussi)" />
                     <Button Content="🗑  Retirer" Click="Remove_Click" />
                     <Button Content="Vider" Classes="ghost" Click="Clear_Click" />
                 </WrapPanel>
@@ -45,6 +47,7 @@
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
                     <Label Content="Format" />
                     <ComboBox Grid.Column="1" x:Name="Format" SelectionChanged="Format_SelectionChanged" Margin="0,0,0,8" />
@@ -55,10 +58,16 @@
                         <Slider x:Name="Quality" Minimum="10" Maximum="100" Value="90" VerticalAlignment="Center"
                                 IsSnapToTickEnabled="True" TickFrequency="5" />
                     </DockPanel>
-                    <Label Grid.Row="2" Content="Largeur max (px)" />
+                    <Label Grid.Row="2" x:Name="MaxWidthLabel" Content="Largeur max (px)" />
                     <TextBox Grid.Row="2" Grid.Column="1" x:Name="MaxWidthBox" Margin="0,0,0,8" ToolTip.Tip="Vide = taille d'origine" />
-                    <Label Grid.Row="3" Content="Hauteur max (px)" />
+                    <Label Grid.Row="3" x:Name="MaxHeightLabel" Content="Hauteur max (px)" />
                     <TextBox Grid.Row="3" Grid.Column="1" x:Name="MaxHeightBox" Margin="0,0,0,8" ToolTip.Tip="Vide = taille d'origine" />
+                    <StackPanel Grid.Row="4" Grid.ColumnSpan="2" x:Name="IconPanel" IsVisible="False" Margin="0,4,0,0">
+                        <TextBlock Text="Tailles de l'icône (px)" Margin="0,0,0,6" />
+                        <WrapPanel x:Name="IconSizesPanel" />
+                        <TextBlock Classes="hint" TextWrapping="Wrap" Margin="0,6,0,0"
+                                   Text="Toutes les tailles cochées vont dans un seul fichier .ico. Par défaut, l'icône garde le plus grand carré au centre de l'image : clique sur « Cadrer l'icône » pour choisir une autre zone." />
+                    </StackPanel>
                 </Grid>
 
                 <TextBlock Text="DESTINATION" Classes="section" Margin="0,12,0,10" />
