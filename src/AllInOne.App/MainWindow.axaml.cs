@@ -47,6 +47,7 @@ public partial class MainWindow : Window
         if (LanguageBox.SelectedItem is not ComboBoxItem { Tag: string code } || code == L.Language) return;
         Settings.Language = code;
         L.SetLanguage(code);
+        ExplorerIntegration.RefreshIfNeeded(); // textes du menu du clic droit dans la nouvelle langue
         var page = Pages.Children.ToList().FindIndex(c => c.IsVisible);
         var replacement = new MainWindow
         {
@@ -125,6 +126,7 @@ public partial class MainWindow : Window
         menu.Items.Add(faq);
         menu.Items.Add(new Separator());
         menu.Items.Add(themes);
+        if (ExplorerIntegration.IsSupported) menu.Items.Add(BuildExplorerMenuItem());
         menu.Items.Add(about);
         HelpButton.Flyout = menu;
         KeyBindings.Add(new KeyBinding
@@ -132,6 +134,37 @@ public partial class MainWindow : Window
             Gesture = new KeyGesture(Key.F1),
             Command = new RelayCommand(() => ShowHelp(HelpContent.TopicForPage(CurrentPage))),
         });
+    }
+
+    /// <summary>Case « Conversions dans le clic droit de Windows » : ajoute ou retire le sous-menu de l'Explorateur.</summary>
+    private MenuItem BuildExplorerMenuItem()
+    {
+        var item = new MenuItem
+        {
+            Header = L.T("Conversions dans le clic droit de Windows"),
+            ToggleType = MenuItemToggleType.CheckBox,
+            IsChecked = ExplorerIntegration.IsInstalled,
+        };
+        item.Click += async (_, _) =>
+        {
+            var install = !ExplorerIntegration.IsInstalled;
+            try
+            {
+                if (install) ExplorerIntegration.Install(); else ExplorerIntegration.Remove();
+                item.IsChecked = ExplorerIntegration.IsInstalled;
+                await Dialog.Show(this, install
+                        ? L.T("C'est fait : fais un clic droit sur une image, un PDF, une vidéo ou un son dans l'Explorateur, puis choisis « LocalConvert ».\n\nSous Windows 11, le menu se trouve dans « Afficher plus d'options » (ou Maj + clic droit).\n\nLe résultat est enregistré à côté du fichier d'origine. Si tu déplaces le dossier de LocalConvert, ouvre l'application une fois pour mettre le menu à jour.")
+                        : L.T("Le menu LocalConvert a été retiré du clic droit."),
+                    L.T("Clic droit de Windows"), MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                item.IsChecked = ExplorerIntegration.IsInstalled;
+                CrashLog.Write(ex, "Menu du clic droit");
+                await Dialog.Show(this, ex.Message, "LocalConvert", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        };
+        return item;
     }
 
     private int CurrentPage => Pages.Children.ToList().FindIndex(c => c.IsVisible);
@@ -245,6 +278,16 @@ public partial class MainWindow : Window
         about.UpdateLayout();
         if (screenshotDirectory is not null) Capture(about, Path.Combine(screenshotDirectory, "a-propos.png"));
         about.Close();
+
+        // Petite fenêtre des conversions lancées depuis le clic droit de l'Explorateur (sans fichier : rien n'est converti).
+        var quick = new QuickActionWindow(Core.Shell.QuickActions.Find("image-png")!, []);
+        quick.Show(this);
+        await Task.Delay(150);
+        quick.ShowSmokeTestSample();
+        await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+        quick.UpdateLayout();
+        if (screenshotDirectory is not null) Capture(quick, Path.Combine(screenshotDirectory, "clic-droit.png"));
+        quick.Close();
 
         // Chaque thème : appliqué à la fenêtre principale (et capturé), puis retour au thème de départ.
         var initial = ThemeManager.Current;

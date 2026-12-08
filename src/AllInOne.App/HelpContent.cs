@@ -155,6 +155,21 @@ internal static class HelpContent
                 L.T("WAV, AIFF et FLAC sont sans perte. MP3, M4A, OGG et Opus donnent des fichiers bien plus légers."),
             ]),
 
+        new("🖱", L.T("Clic droit de Windows"),
+            L.T("Sous Windows, LocalConvert peut ajouter ses conversions au clic droit de l'Explorateur : plus besoin d'ouvrir l'application pour les conversions courantes."),
+            [
+                L.T("Ouvre le menu « Aide » en haut à droite et coche « Conversions dans le clic droit de Windows » (décoche-la pour retirer le menu)."),
+                L.T("Dans l'Explorateur, fais un clic droit sur un ou plusieurs fichiers puis choisis « LocalConvert ». Sous Windows 11, il se trouve dans « Afficher plus d'options » (ou Maj + clic droit)."),
+                L.T("Choisis la conversion : une petite fenêtre suit la progression, puis propose d'ouvrir le dossier."),
+            ],
+            [
+                L.T("Images : PNG, JPEG, WebP, un PDF avec toutes les images sélectionnées, ou le texte dans un document Word."),
+                L.T("PDF : compresser, fusionner les PDF sélectionnés, découper en une page par fichier, convertir les pages en PNG ou en document Word."),
+                L.T("Vidéos : MP4, GIF animé (480 lignes au plus) ou le son en MP3. Sons : MP3 ou WAV."),
+                L.T("Le résultat est enregistré à côté du fichier d'origine, avec les réglages par défaut. Pour choisir d'autres options, utilise l'écran correspondant de l'application."),
+                L.T("Le menu est installé pour ton compte seulement, sans droits administrateur. Si tu déplaces le dossier de LocalConvert, ouvre l'application une fois : le menu se met à jour tout seul."),
+            ]),
+
         new("❓", L.T("Questions fréquentes"),
             L.T("Les réponses aux questions qu'on se pose le plus souvent."),
             [],
@@ -163,6 +178,7 @@ internal static class HelpContent
                 L.T("Qu'est-ce que FFmpeg ? Un logiciel libre qui convertit les vidéos et les sons. Sous Windows, LocalConvert propose de le télécharger à la première conversion (environ 200 Mo, une seule fois). Sous macOS et Linux, installe-le avec brew ou apt."),
                 L.T("Une conversion échoue ? Le message d'erreur s'affiche et les détails sont enregistrés dans le dossier « logs » de LocalConvert, dans les données de ton compte (sous Windows : %LOCALAPPDATA%\\LocalConvert\\logs)."),
                 L.T("Peut-on automatiser les conversions ? Oui : le programme en ligne de commande localconvert-cli, livré avec l'application, fait les mêmes conversions (lance-le sans argument pour voir la liste des commandes)."),
+                L.T("Peut-on convertir sans ouvrir l'application ? Oui, sous Windows : coche « Conversions dans le clic droit de Windows » dans le menu Aide, puis fais un clic droit sur tes fichiers dans l'Explorateur (voir la rubrique « Clic droit de Windows »)."),
                 L.T("Comment changer l'apparence ? Choisis « Sombre » ou « Clair » dans la liste en haut à droite. Pour créer ton propre thème (un simple fichier JSON de couleurs), ouvre le menu Aide puis « Créer ton propre thème… »."),
                 L.T("Où trouver la dernière version ? Sur la page GitHub du projet, rubrique « Releases » (lien dans « À propos »)."),
             ]),

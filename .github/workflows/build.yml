@@ -27,6 +27,7 @@ jobs:
         with:
           name: captures-linux
           path: screenshots/
+          retention-days: 3
 
   windows-app:
     runs-on: windows-latest
@@ -53,6 +54,7 @@ jobs:
         with:
           name: LocalConvert-win-x64
           path: publish/leger/
+          retention-days: 3
 
   macos-app:
     runs-on: macos-latest
@@ -85,6 +87,7 @@ jobs:
         with:
           name: captures-macos
           path: screenshots/
+          retention-days: 3
 
   # Paquets Mac préparés sous Linux, comme pour la release : vérifie la compilation croisée et la signature ad hoc.
   macos-paquets-linux:
@@ -108,3 +111,4 @@ jobs:
         with:
           name: paquets-macos
           path: dist/*/LocalConvert-*.zip
+          retention-days: 3

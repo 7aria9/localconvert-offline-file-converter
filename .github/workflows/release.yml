@@ -49,6 +49,7 @@ jobs:
         with:
           name: release-windows
           path: release/
+          retention-days: 3
 
   linux:
     runs-on: ubuntu-latest
@@ -77,6 +78,7 @@ jobs:
         with:
           name: release-linux
           path: release/
+          retention-days: 3
 
   macos:
     # Les fichiers Mac sont préparés sous Linux (compilation croisée et signature ad hoc avec rcodesign) :
@@ -105,6 +107,7 @@ jobs:
         with:
           name: release-macos
           path: release/
+          retention-days: 3
 
   release:
     needs: [windows, linux, macos]
