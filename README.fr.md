@@ -15,7 +15,7 @@ Elle permet de :
 - **découper un PDF** : une page par fichier, toutes les N pages ou selon des plages (« 1-3, 4-7, 8- ») ;
 - **convertir un PDF en images** (PNG, JPEG, WebP, BMP, GIF, TIFF, résolution au choix) ;
 - **convertir un PDF ou une image en Word, ODT ou texte** (.docx, .odt, .txt) : texte, paragraphes, titres et gras, sans la mise en page exacte. Les pages scannées, les photos de documents et les images qui contiennent du texte sont lues par **OCR**, hors ligne ;
-- **convertir des images d'un format à un autre** (PNG, JPEG, WebP, AVIF, BMP, GIF, TIFF), avec redimensionnement optionnel, ou **en icône ICO** multi-tailles (16 à 256 px, tailles au choix). Les photos **HEIC** des iPhone sont lues partout (conversion, images → PDF) ;
+- **convertir des images d'un format à un autre** (PNG, JPEG, WebP, AVIF, BMP, GIF, TIFF), avec redimensionnement optionnel, ou **en icône ICO** multi-tailles (16 à 256 px, tailles au choix, zone carrée cadrée à la souris). Les photos **HEIC** des iPhone sont lues partout (conversion, images → PDF) ;
 - **convertir des sons** en MP3, WAV, AIFF, FLAC, OGG, Opus ou M4A (et extraire le son d'une vidéo) ;
 - **convertir des vidéos** en MP4, MKV, WebM, AVI, OGG, MOV ou **GIF animé** (qualité, résolution maximale, suppression du son, changement de conteneur sans réencodage) ;
 - **couper un extrait** d'un son ou d'une vidéo (début et fin) ;
@@ -155,7 +155,7 @@ localconvert-cli frames sortie/ film.mp4 --format jpg --fps 1 --start 1:00 --end
 localconvert-cli frames sortie/ clip.mov                                               # toutes les images, en PNG
 localconvert-cli audio sortie/ concert.wav --format mp3 --start 1:30 --end 4:05
 localconvert-cli convert sortie/ IMG_0001.HEIC IMG_0002.HEIC --format jpg
-localconvert-cli convert sortie/ logo.png --format ico --sizes 16,32,48,256          # icône multi-tailles
+localconvert-cli convert sortie/ logo.png --format ico --sizes 16,32,48,256 --crop 40,0,400   # icône multi-tailles, carré de 400 px en (40,0)
 ```
 
 ## Licence

@@ -22,7 +22,7 @@ The app is available in **English, French, German and Spanish**.
 - **PDF → Word, ODT or text**: get the text of a PDF back as an editable Word (.docx), OpenDocument (.odt) or plain text (.txt) file. Paragraphs, headings and bold text are kept, one PDF page per page. **Scanned pages, photos of documents and images containing text are read by OCR**, offline (French, English, German, Spanish and other Latin-alphabet languages). The images themselves, tables and the exact layout are not kept.
 
 **Images**
-- **Convert images** between PNG, JPEG, WebP, AVIF, BMP, GIF and TIFF, with optional resizing, or **into a multi-size ICO icon** (16 to 256 px, sizes of your choice).
+- **Convert images** between PNG, JPEG, WebP, AVIF, BMP, GIF and TIFF, with optional resizing, or **into a multi-size ICO icon** (16 to 256 px, sizes of your choice, square area framed with the mouse).
 - iPhone **HEIC** photos can be opened everywhere in the app.
 
 **Video and audio** (uses [FFmpeg](https://ffmpeg.org/))
@@ -121,7 +121,7 @@ localconvert-cli pdf2img report.pdf images/ --format png --dpi 200 --pages 1-3
 localconvert-cli pdf2doc out/ report.pdf contract.pdf --format docx   # or odt, txt
 localconvert-cli pdf2doc out/ scan.pdf receipt.jpg --format txt        # read by OCR (--no-ocr to skip)
 localconvert-cli convert out/ *.png --format webp --quality 85 --max-width 1920
-localconvert-cli convert out/ logo.png --format ico --sizes 16,32,48,256   # multi-size icon
+localconvert-cli convert out/ logo.png --format ico --sizes 16,32,48,256 --crop 40,0,400   # multi-size icon, 400 px square at (40,0)
 localconvert-cli video out/ movie.avi clip.mov --format mp4 --quality high --max-height 1080
 localconvert-cli video out/ movie.mp4 --format gif --start 0:12 --end 0:18 --quality low
 localconvert-cli audio out/ movie.mp4 --format flac            # extract the sound of a video

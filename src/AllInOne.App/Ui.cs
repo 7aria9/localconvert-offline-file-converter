@@ -43,6 +43,9 @@ public sealed class FileItem : Observable
     public string Folder => System.IO.Path.GetDirectoryName(Path) ?? "";
 
     public Bitmap? Thumbnail { get => _thumbnail; set => Set(ref _thumbnail, value); }
+
+    /// <summary>Cadrage choisi pour une conversion en icône (null = carré centré).</summary>
+    public IconFraming? IconFraming { get; set; }
 }
 
 /// <summary>Fenêtres de choix de fichiers et de dossiers (natives sous Windows, macOS et Linux).</summary>

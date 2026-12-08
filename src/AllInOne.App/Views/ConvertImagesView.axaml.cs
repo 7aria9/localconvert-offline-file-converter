@@ -21,6 +21,23 @@ public partial class ConvertImagesView : UserControl
             IconSizesPanel.Children.Add(new CheckBox { Content = size.ToString(), Tag = size, IsChecked = true, MinWidth = 64, Margin = new Avalonia.Thickness(0, 0, 4, 4) });
         FormatChoices.Fill(Format, ImageFormatKind.Jpeg, includeIcon: true);
         ListTools.EnableDragDrop(Files, _items, AddFiles);
+        Files.DoubleTapped += (_, _) => { if (CropButton.IsVisible) Crop_Click(null, new RoutedEventArgs()); };
+    }
+
+    private async void Crop_Click(object? sender, RoutedEventArgs e)
+    {
+        var owner = MainWindow.Of(this);
+        var item = Files.SelectedItem as FileItem ?? _items.FirstOrDefault();
+        if (item is null) { await Dialog.Show(owner, L.T("Ajoutez au moins une image."), "LocalConvert"); return; }
+        try
+        {
+            var framing = await IconCropWindow.ShowAsync(owner, item.Path, item.IconFraming ?? new IconFraming(null, false));
+            if (framing is not null) item.IconFraming = framing;
+        }
+        catch (Exception ex)
+        {
+            await Dialog.Show(owner, L.T("Impossible d'ouvrir cette image : {0}", ex.Message), "LocalConvert", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
     }
 
     private void AddFiles(string[] paths, int index)
@@ -35,11 +52,11 @@ public partial class ConvertImagesView : UserControl
 
     private void Format_SelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
-        if (Quality is null || IconPanel is null) return; // appelé pendant InitializeComponent
+        if (Quality is null || IconPanel is null || CropButton is null) return; // appelé pendant InitializeComponent
         var format = FormatChoices.Selected(Format);
         Quality.IsEnabled = QualityLabel.IsEnabled = format.SupportsQuality();
         var icon = format == ImageFormatKind.Ico;
-        IconPanel.IsVisible = icon;
+        IconPanel.IsVisible = CropButton.IsVisible = icon;
         // Une icône a ses propres tailles : la qualité et les dimensions maximales ne s'appliquent pas.
         foreach (var control in new Control?[] { QualityLabel, Quality.Parent as Control, MaxWidthLabel, MaxWidthBox, MaxHeightLabel, MaxHeightBox })
             if (control is not null) control.IsVisible = !icon;
@@ -96,9 +113,13 @@ public partial class ConvertImagesView : UserControl
             IcoSizes = iconSizes,
         };
         var paths = _items.Select(i => i.Path).ToList();
+        var framings = _items.GroupBy(i => i.Path).ToDictionary(g => g.Key, g => g.First().IconFraming);
+        ImageConversionOptions OptionsFor(string path) => framings.GetValueOrDefault(path) is { } f
+            ? options with { IconCrop = f.Crop, IconWholeImage = f.WholeImage }
+            : options;
         var window = MainWindow.Of(this);
         var ok = await window.RunBusyAsync(L.T("Conversion de {0} image(s)…", paths.Count),
-            p => Task.Run(() => ImageConverter.ConvertMany(paths, outputDir, format, options, p)),
+            p => Task.Run(() => ImageConverter.ConvertMany(paths, outputDir, format, OptionsFor, p)),
             L.T("Images converties dans {0}", outputDir));
         if (ok) await window.OfferToOpen(outputDir, L.T("{0} image(s) convertie(s) dans {1}.", paths.Count, outputDir));
     }

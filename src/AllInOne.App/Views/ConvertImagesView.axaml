@@ -20,6 +20,8 @@
             <DockPanel>
                 <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,10">
                     <Button Content="＋  Ajouter des images" Classes="primary" Click="Add_Click" />
+                    <Button x:Name="CropButton" Content="✂  Cadrer l'icône" Click="Crop_Click" IsVisible="False"
+                            ToolTip.Tip="Choisis la zone carrée gardée pour l'icône (double-clic sur une image aussi)" />
                     <Button Content="🗑  Retirer" Click="Remove_Click" />
                     <Button Content="Vider" Classes="ghost" Click="Clear_Click" />
                 </WrapPanel>
@@ -64,7 +66,7 @@
                         <TextBlock Text="Tailles de l'icône (px)" Margin="0,0,0,6" />
                         <WrapPanel x:Name="IconSizesPanel" />
                         <TextBlock Classes="hint" TextWrapping="Wrap" Margin="0,6,0,0"
-                                   Text="Toutes les tailles cochées vont dans un seul fichier .ico. Une image qui n'est pas carrée est centrée sur un fond transparent." />
+                                   Text="Toutes les tailles cochées vont dans un seul fichier .ico. Par défaut, l'icône garde le plus grand carré au centre de l'image : clique sur « Cadrer l'icône » pour choisir une autre zone." />
                     </StackPanel>
                 </Grid>
 

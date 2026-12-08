@@ -20,6 +20,40 @@ public sealed record ImageConversionOptions
 
     /// <summary>Tailles (en pixels, côté du carré) enregistrées dans un fichier ICO.</summary>
     public IReadOnlyList<int> IcoSizes { get; init; } = IconSizes.Standard;
+
+    /// <summary>Zone carrée gardée pour l'icône (null = le plus grand carré centré).</summary>
+    public IconCrop? IconCrop { get; init; }
+
+    /// <summary>Garde toute l'image pour l'icône, centrée sur un fond transparent, au lieu de la recadrer en carré.</summary>
+    public bool IconWholeImage { get; init; }
+}
+
+/// <summary>Zone carrée d'une image, en pixels de l'image d'origine (une fois redressée selon son orientation EXIF).</summary>
+public sealed record IconCrop(int X, int Y, int Side)
+{
+    /// <summary>Le plus grand carré possible, centré.</summary>
+    public static IconCrop Centered(int width, int height)
+    {
+        var side = Math.Min(width, height);
+        return new IconCrop((width - side) / 2, (height - side) / 2, side);
+    }
+
+    /// <summary>Ramène la zone dans l'image (taille réduite si besoin, puis position corrigée).</summary>
+    public IconCrop ClampTo(int width, int height)
+    {
+        var side = Math.Clamp(Side, 1, Math.Max(1, Math.Min(width, height)));
+        return new IconCrop(Math.Clamp(X, 0, width - side), Math.Clamp(Y, 0, height - side), side);
+    }
+
+    /// <summary>Lit « x,y,côté » (en pixels).</summary>
+    public static IconCrop Parse(string text)
+    {
+        var parts = text.Split(',', StringSplitOptions.TrimEntries);
+        if (parts.Length == 3 && int.TryParse(parts[0], out var x) && int.TryParse(parts[1], out var y)
+            && int.TryParse(parts[2], out var side) && x >= 0 && y >= 0 && side > 0)
+            return new IconCrop(x, y, side);
+        throw new ArgumentException(L.T("Cadrage invalide : {0} (attendu : x,y,côté en pixels).", text));
+    }
 }
 
 /// <summary>Tailles d'icône proposées pour le format ICO.</summary>
@@ -68,6 +102,16 @@ public static class ImageConverter
         ImageFormatKind format,
         ImageConversionOptions? options = null,
         IProgress<double>? progress = null,
+        CancellationToken cancellationToken = default) =>
+        ConvertMany(inputPaths, outputDirectory, format, _ => options, progress, cancellationToken);
+
+    /// <summary>Comme l'autre ConvertMany, avec des options propres à chaque image (par exemple le cadrage d'une icône).</summary>
+    public static IReadOnlyList<string> ConvertMany(
+        IEnumerable<string> inputPaths,
+        string outputDirectory,
+        ImageFormatKind format,
+        Func<string, ImageConversionOptions?> optionsFor,
+        IProgress<double>? progress = null,
         CancellationToken cancellationToken = default)
     {
         var inputs = inputPaths.ToList();
@@ -78,10 +122,25 @@ public static class ImageConverter
             cancellationToken.ThrowIfCancellationRequested();
             var name = Path.GetFileNameWithoutExtension(inputs[i]);
             var target = FileNames.Unique(Path.Combine(outputDirectory, name + format.Extension()));
-            written.Add(Convert(inputs[i], target, format, options));
+            written.Add(Convert(inputs[i], target, format, optionsFor(inputs[i])));
             progress?.Report((i + 1) / (double)inputs.Count);
         }
         return written;
+    }
+
+    /// <summary>
+    /// Aperçu d'une image redressée (orientation EXIF), réduit pour tenir dans <paramref name="maxSide"/> px,
+    /// avec la taille de l'image d'origine : sert à choisir le cadrage d'une icône.
+    /// </summary>
+    public static (byte[] Png, int Width, int Height) Preview(string path, int maxSide)
+    {
+        using var image = new MagickImage(path);
+        image.AutoOrient();
+        var (width, height) = ((int)image.Width, (int)image.Height);
+        if (image.Width > maxSide || image.Height > maxSide)
+            image.Resize(new MagickGeometry((uint)maxSide, (uint)maxSide) { IgnoreAspectRatio = false });
+        image.Format = MagickFormat.Png32;
+        return (image.ToByteArray(), width, height);
     }
 
     internal static void Save(MagickImage image, string outputPath, ImageFormatKind format, ImageConversionOptions options)
@@ -90,6 +149,13 @@ public static class ImageConverter
 
         if (format == ImageFormatKind.Ico)
         {
+            if (!options.IconWholeImage)
+            {
+                var crop = (options.IconCrop ?? IconCrop.Centered((int)image.Width, (int)image.Height))
+                    .ClampTo((int)image.Width, (int)image.Height);
+                image.Crop(new MagickGeometry(crop.X, crop.Y, (uint)crop.Side, (uint)crop.Side));
+                image.ResetPage();
+            }
             SaveIcon(image, outputPath, options.IcoSizes);
             return;
         }
@@ -121,8 +187,8 @@ public static class ImageConverter
     }
 
     /// <summary>
-    /// Écrit une icône contenant une image par taille demandée. Une image qui n'est pas carrée est réduite
-    /// sans déformation puis centrée sur un fond transparent. Comme dans les icônes de Windows, la taille 256
+    /// Écrit une icône contenant une image par taille demandée. Une image qui n'est pas carrée (option « image
+    /// entière ») est réduite sans déformation puis centrée sur un fond transparent. Comme dans les icônes de Windows, la taille 256
     /// est rangée en PNG (compressé) et les petites tailles en BMP 32 bits, lisibles partout.
     /// </summary>
     private static void SaveIcon(MagickImage image, string outputPath, IReadOnlyList<int> sizes)

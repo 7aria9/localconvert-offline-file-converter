@@ -207,6 +207,22 @@ public partial class MainWindow : Window
         await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
         UpdateLayout();
         if (screenshotDirectory is not null) Capture(this, Path.Combine(screenshotDirectory, "7-images-ico.png"));
+        // Fenêtre de cadrage, sur une image non carrée (une capture de la fenêtre principale).
+        var sample = Path.Combine(Path.GetTempPath(), $"localconvert-smoke-{Environment.ProcessId}.png");
+        Capture(this, sample);
+        try
+        {
+            var crop = IconCropWindow.ForSmokeTest(sample);
+            crop.Show(this);
+            await Task.Delay(150);
+            crop.UpdateLayout();
+            if (screenshotDirectory is not null) Capture(crop, Path.Combine(screenshotDirectory, "7-images-cadrage.png"));
+            crop.Close();
+        }
+        finally
+        {
+            File.Delete(sample);
+        }
         images.SelectIconFormatForSmokeTest(false);
         SelectPage(0);
 
